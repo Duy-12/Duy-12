@@ -49,20 +49,20 @@
       "language": "Python",
       "tags": ["tool", "project", "machine learning", "python"]
     },
-    // {
-    //   "name": "Project 03",
-    //   "url": "https://github.com/Duy-12",
-    //   "description": "Add a one-sentence project description in profile/config.json.",
-    //   "language": "HTML",
-    //   "tags": ["site", "project"]
-    // },
-    // {
-    //   "name": "Project 04",
-    //   "url": "https://github.com/Duy-12",
-    //   "description": "Add a one-sentence project description in profile/config.json.",
-    //   "language": "CSS",
-    //   "tags": ["design", "project"]
-    // }
+    {
+      "name": "Project 03",
+      "url": "https://github.com/Duy-12",
+      "description": "Add a one-sentence project description in profile/config.json.",
+      "language": "HTML",
+      "tags": ["site", "project"]
+    },
+    {
+      "name": "Project 04",
+      "url": "https://github.com/Duy-12",
+      "description": "Add a one-sentence project description in profile/config.json.",
+      "language": "CSS",
+      "tags": ["design", "project"]
+    }
   ],
   "links": [
     { "name": "Instagram", "url": "https://instagram.com/", "icon": "siInstagram" },
