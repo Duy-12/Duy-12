@@ -4,14 +4,16 @@
 @font-face{font-family:JetBrains;src:url(data:font/woff2;base64,d09GMgABAAAAAASsABAAAAAACVgAAARTAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVF4AbBEICoY4hQgLIgABNgIkA0AEIAWEPgcgDAcbbAfIngV240sRfmIxxkLJOS71JkAHT5Xb97oTKJgJH1ZM9ASrajcV+b+19nFNJ3vmMJjuIKbLng2nXgKizS00C9UT7yoEtvuKusTjgAOccJhAADyTkAkXmESY+QHou/5e07+heCjamkgowBHKhPIsrVArVHoDikEpja7aaQMM2NmR3VK7g4Ow8rN+CAJ4AICiCEEEi4cggCEljoSKlfvHIR0X4D8ABDAUhCVOHKYO47VDLiAN6/dRkPmrlAKmSc8+rBXSASHgAhCQ+09G8gZcbSrT8IFO0KYANbLF0hpUygIKQXx+4R+qvgE4Rlq29uffFTh/JGdaSFh6/zpoZr0FpJWCIARQIKEkIKPEIV3M3gSg22WsCWGEzEql4iCoRABAAAdQcWUa6CFAm3ulNSAnAFDA2Vku9OXJNAXEly8JJa0OPfoNYxC2D7qEPoOYdcX/dw7Zb5+91loWCI4AJgj4cWEAIgBICwgDL0DSASQFJAQACMap/j+MmucD4nkhf/z4uaFgKmvCWT3rC+ERYaqx0jjPSAjjWqzPqm1hmzbLbG6U6dxQO6TVgmvXxMGZpvX8q1fRdhMkKXb9up0YFr1ypfHE69JxzUy4gk1Xra8XMbcx6lgPMY1pBJCIcFsrsUtL9CnN2mjUiEkSlRLB2y4QvWjFOkZCagmdgSqXGz1s7+XBJo1dXmPOP7LmQtU4sS1mwqaQHhOOSOwoufow0UMdb62qX+Mvaz15Uo36QGKr8Fb9Me5q5rN5MetB0ZXn1keGd7mo162DeVaPq14fZnPovb5Jk6tq3Yz7TSri3b5JklZl2idHL9+6HC3SvRgtKBm2GBboPhotptDDDc24ubc5NjbUtxAxHg3z+bpih8rqJUxXL+vP2b6WM7ZWorO7qbmzq2GN38EmHab7B9ipicsiFe9F89FyPJteecDY1JKNGQ9Pk7x3JVt2VHe2jrSgwfNc5SptnEbxMmJDfffK/voEVpdE1qH71++eoEU4Sd3VB88hXPiR25c9d3lb80l2mVairKwdaD1ssDL9W8oU8fSrqq7MEE+Z8pn+ITleuhEub1QgGOVxRyAxM5mAn3BYL6UuoBHQHE6QPkUALezOWrLzZJtwya8Bx3kBcPvSmgXo9lsXPv0sJoc2dR4BfhQAga+q0aYT+E/ThwR8d6Q2ZVaDHgjMKz1d5XQT6NYJAjzAvwmApwgQsUaAXfj3vs9BAcsEHMQNAof4UVGFlH6pShznqA4lrVNdcjJSfSTXT/GTnZBLwCMx1SWOc9QwHuYnR8gE6nOwYdj18GJYEawpBoSJmVcvAy/MjUHYeQxwsHPQGGVg4mPFcJtk4OZBph5FQbSQcuVwNSV5UKWAAWrQC2twenmj9hOL2zg4hbjf6KUgZZGBMt4BQx13njbMzWGVAQt103y8IJODe5Fcvuc2LyePejo6JmTycT4rtFgONroTetW916WQhC/a/0IAIXKf/N+5kwE=) format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 text{font-family:JetBrains,monospace}
 .tile,.pixel,.bar{opacity:1;animation:build 12s ease-in-out infinite}
+.face-pixel{opacity:1;animation:face-in 12s ease-in-out infinite both}
 .flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip 12s ease-in-out infinite}
 .sweep{opacity:0;animation:sweep 12s ease-in-out infinite}
 .streak-day{animation:streak 12s ease-in-out infinite}
 @keyframes build{0%,2%{opacity:0}27%,88%{opacity:1}96%,100%{opacity:0}}
+@keyframes face-in{0%,2%{opacity:0}27%,88%{opacity:1}96%,100%{opacity:0}}
 @keyframes flip{0%,3%{opacity:0;transform:rotateY(90deg)}14%{opacity:1;transform:rotateY(0)}88%{opacity:1;transform:rotateY(0)}96%,100%{opacity:0;transform:rotateY(90deg)}}
-@keyframes sweep{0%,38%{transform:translateX(-900px);opacity:0}44%{opacity:.5}55%,100%{transform:translateX(900px);opacity:0}}
+@keyframes sweep{0%,42%{transform:translateX(0);opacity:0}43%{transform:translateX(0);opacity:.45}57%{transform:translateX(660px);opacity:.45}61%,100%{transform:translateX(660px);opacity:0}}
 @keyframes streak{0%,40%{opacity:0}70%,82%{opacity:1}92%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.tile,.pixel,.bar,.flip,.streak-day{animation:none!important;opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.tile,.pixel,.face-pixel,.bar,.flip,.streak-day{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <rect x="1" y="1" width="290" height="94" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
 

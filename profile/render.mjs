@@ -58,9 +58,9 @@ const contributionTotal = githubData?.calendar?.total
   ?? calendarDays.reduce((total, day) => total + day.contributionCount, 0);
 const streaks = findStreaks(calendarDays);
 
-const headerName = config.name.trim().split(/\s+/).at(-1);
-if (!/^[A-Za-z]{1,8}$/.test(headerName)) {
-  throw new Error("The final word in profile/config.json name must contain 1-8 letters for the pixel header.");
+const headerName = config.name.trim().replace(/\s+/g, " ");
+if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(headerName) || headerName.length > 14) {
+  throw new Error("profile/config.json name must use letters and spaces and fit in 14 characters for the pixel header.");
 }
 if (!Array.isArray(config.stack) || config.stack.length > 16) {
   throw new Error("profile/config.json stack must contain no more than 16 tools.");
@@ -142,14 +142,16 @@ function wrapSvg(width, height, inner, fontFaces, ctx, sample) {
 ${fontFaces}
 text{font-family:JetBrains,monospace}
 .tile,.pixel,.bar{opacity:1;animation:build 12s ease-in-out infinite}
+.face-pixel{opacity:1;animation:face-in 12s ease-in-out infinite both}
 .flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip 12s ease-in-out infinite}
 .sweep{opacity:0;animation:sweep 12s ease-in-out infinite}
 .streak-day{animation:streak 12s ease-in-out infinite}
 @keyframes build{0%,2%{opacity:0}27%,88%{opacity:1}96%,100%{opacity:0}}
+@keyframes face-in{0%,2%{opacity:0}27%,88%{opacity:1}96%,100%{opacity:0}}
 @keyframes flip{0%,3%{opacity:0;transform:rotateY(90deg)}14%{opacity:1;transform:rotateY(0)}88%{opacity:1;transform:rotateY(0)}96%,100%{opacity:0;transform:rotateY(90deg)}}
-@keyframes sweep{0%,38%{transform:translateX(-900px);opacity:0}44%{opacity:.5}55%,100%{transform:translateX(900px);opacity:0}}
+@keyframes sweep{0%,42%{transform:translateX(0);opacity:0}43%{transform:translateX(0);opacity:.45}57%{transform:translateX(660px);opacity:.45}61%,100%{transform:translateX(660px);opacity:0}}
 @keyframes streak{0%,40%{opacity:0}70%,82%{opacity:1}92%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.tile,.pixel,.bar,.flip,.streak-day{animation:none!important;opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.tile,.pixel,.face-pixel,.bar,.flip,.streak-day{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="${c.card}" stroke="${c.border}" stroke-width="2"/>
 ${sample}
@@ -192,30 +194,29 @@ await writeCard("header", 1280, 420, (ctx) => {
     const col = i % 40;
     const row = Math.floor(i / 40);
     const shade = facePixels[i];
-    parts.push(tile(ctx, 40 + col * (cell + gap), 72 + row * (cell + gap), cell, shade === null ? colors.card : colors.face[shade], i * 0.5, "pixel", 2));
+    parts.push(tile(ctx, 40 + col * (cell + gap), 72 + row * (cell + gap), cell, shade === null ? colors.card : colors.face[shade], (row + col) * 12, "face-pixel", 2));
   }
   const glyphs = namePixels(headerName.toUpperCase());
-  const pixelSize = 10;
-  const pitch = 13;
+  const pixelSize = 8;
+  const pitch = 10;
+  const advance = 52;
   const startX = 510;
   const startY = 103;
   let order = 0;
   for (let index = 0; index < glyphs.length; index++) {
     for (let row = 0; row < 7; row++) {
       for (let col = 0; col < 5; col++) {
-        const x = startX + index * 68 + col * pitch;
+        const x = startX + index * advance + col * pitch;
         const y = startY + row * pitch;
         const isLetterPixel = glyphs[index][row][col] === "1";
-        const isBackground = ((index * 7 + row * 3 + col * 11) % 5) < 2;
-        if (isLetterPixel || isBackground) {
-          const color = isLetterPixel ? colors.levels[4] : colors.levels[((index + row + col) % 3) + 1];
-          parts.push(tile(ctx, x, y, pixelSize, color, order * 15, "pixel", 2));
+        if (isLetterPixel) {
+          parts.push(tile(ctx, x, y, pixelSize, colors.levels[4], order * 5, "pixel", 2));
+          order++;
         }
-        if (isLetterPixel) order++;
       }
     }
   }
-  parts.push(`<rect class="sweep" x="505" y="90" width="570" height="105" fill="url(#sweep)" opacity="0"/>`);
+  parts.push(`<rect class="sweep" x="510" y="90" width="100" height="105" fill="url(#sweep)" opacity="0"/>`);
   parts.push(`<defs><linearGradient id="sweep"><stop offset="0" stop-color="${colors.card}" stop-opacity="0"/><stop offset=".5" stop-color="${colors.text}" stop-opacity=".2"/><stop offset="1" stop-color="${colors.card}" stop-opacity="0"/></linearGradient></defs>`);
   parts.push(tx(config.role, 510, 246, { size: 18 }));
   parts.push(tx(config.location, 510, 286, { size: 15, fill: colors.secondary }));
@@ -538,7 +539,7 @@ function namePixels(name) {
     Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
     Z: ["11111", "00001", "00010", "00100", "01000", "10000", "11111"]
   };
-  return [...name].map((letter) => glyphs[letter]);
+  return [...name].map((letter) => letter === " " ? Array(7).fill("00000") : glyphs[letter]);
 }
 
 function formatNumber(value) {
