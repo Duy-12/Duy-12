@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="96" viewBox="0 0 292 96" role="img">
+<style>
+@font-face{font-family:JetBrains;src:url(data:font/woff2;base64,d09GMgABAAAAAATQABAAAAAACagAAAR0AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGigbHhxaBmA/U1RBVF4AdBEICoZwhTgLJAABNgIkA0QEIAWEPgcgDAcbtAejopSwGZD91QEncHW2KEIE5BB6SuZhm7kiiCvqi9/e+siagvtv3rMIQS9Dreaxojx4Mp4F/0/j/n/tM3M180BFML+vBjlUsv6fvkMSQ4LQyJ/s8l8g74XYXLinmbP3xAnkVl8qf08V7a/AVlV4+Ly9v+ISm+QVdwEG0QIJuws8kUiiWNb/AP6w87+wrKW0VU0OHUu9+9ZIrRR4euOnzFgl0AjG3RQ+f8AH20imO+y2tag+o1/MIQJZAMB4kiIZgWTJIjlyiEBQpVrCOqKxQDoP+A8AgaAbljhSpM55C1MQQM82Xk3J/GGWi9N0rglNQDpQCD0Epj+TZEQCn6ZqLwnYY1MBxqUXq0CHCDBkeLJy5dgFgMvUmWr+/LsF689TV52E9+ldsGyfQZ0UImkGiiSBJon3kvhCArDsCkwk5CItSqVyxCIPAAQcsPDaC/YBVr9XBdAPwIBTbFZKTDb3K/mSeHWklDQMIohxUxX0cNR0wr/z/3vnnXHaKUccdMiBxHuPqCIXQD4AGvLQV95LgjJAkd5HWapCkkZ4rkhWVnayoKDLzpTmVISQXZIVE9lkgYA5omoDQdkEH8mPixZnxKnTwvRgustnNxtm7b9zRw6Phtn7bt/G5m2XjHV378YdTWtv3Zq8465M3gnbb+Hw7ZjoVLJiCOaiq2TGAAhJ68SpdMTJij4odK5dhhJAvS5GTrKairznam3WrVszJjiyIww4b7adFDEFPzkQIbatXrbg1t04ScOK7Re17pJ89QXWnl/4+Qj1izZjmzOmNgFxZfCK6Si+GtyxIxMPhoOPvG/WYg+NpAXmrz5RmYBt5ftMebIi0dB4017Sv82UJV3VdBM6M9jbR3uRCtMezYRNHg9SI9o7gAyMAAtUgijEjAqJAh8N7v5IQtxBH0aDfv1bJKedm6eMTMEXyOTMKcSM8KT3gS80aZYYlYLi4oSN++xnlhQWC42KJu2wUCq4KsC8wyNILLoqGoSODPL3c73CCoPr8fejgkcUsA1o/6aEz70MT0+XLBhacBMSSQV8JEU1KWD1ce+SPz0HvthrY/d+x56lvKwj9y7Hv3KPJUWNSCuTmgMRxxwbZ/4PziKxyAsdWznGmloTh2OqrTEGIDGTBZLyenkpbYBJwAaXYX1EwEa/v3nsdOQOf0137h3g4Y1jN9HbH1z79HNAhzncC5BkAIQv7rB9BPe6A0jgFfOTA1aHYUig2zrftjrqe1mJ1df/kwB4jUC+U2nHJdW/zzEQbeeozQDn/SjZUuUr2+S4wnaGnbG9LlF2QgUNK6lDvZggS8k2r8Kp3D50mOc8MsF40yYFTFFaEDCBCLGLIGLiFqhELMDmBBBT5mlNmzKti0lEzKIJAXNsIubMI2OLotC60fr0we2UlEItBxwuhgrG7L6ytv4dl4pNm7Fq7o5lCq03DFIsLRjZwJlPM5gzbUxECFpEFi2AzNMvEKK0qlT6vDPmjepJiyGji1sU1C1k2qSeHfbbc990mySefP9DA6T1dPx/fhcAAAA=) format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+text{font-family:JetBrains,monospace}
+.tile,.pixel,.bar{opacity:1;animation:build 12s ease-in-out infinite}
+.flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip 12s ease-in-out infinite}
+.sweep{opacity:0;animation:sweep 12s ease-in-out infinite}
+.streak-day{animation:streak 12s ease-in-out infinite}
+@keyframes build{0%,2%{opacity:0}27%,88%{opacity:1}96%,100%{opacity:0}}
+@keyframes flip{0%,3%{opacity:0;transform:rotateY(90deg)}14%{opacity:1;transform:rotateY(0)}88%{opacity:1;transform:rotateY(0)}96%,100%{opacity:0;transform:rotateY(90deg)}}
+@keyframes sweep{0%,38%{transform:translateX(-900px);opacity:0}44%{opacity:.5}55%,100%{transform:translateX(900px);opacity:0}}
+@keyframes streak{0%,40%{opacity:0}70%,82%{opacity:1}92%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.tile,.pixel,.bar,.flip,.streak-day{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+<rect x="1" y="1" width="290" height="94" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
+
+<rect class="flip" style="animation-delay:260ms" x="2" y="2" width="288" height="92" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/><g transform="translate(26 32)" fill="none" stroke="#E1141A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="26" height="26" rx="5"/><circle cx="9" cy="10" r="1" fill="#E1141A" stroke="none"/><path d="M9 13v7m6-7v7m0-4c0-4 6-4 6 0v4"/></g><text class="label" x="75" y="57" fill="#1E0B0C" font-size="15" font-weight="400" text-anchor="start">LinkedIn</text><text class="label" x="266" y="57" fill="#7A5E5A" font-size="9" font-weight="400" text-anchor="end">OPEN LINK</text>
+</svg>

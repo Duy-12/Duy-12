@@ -1,0 +1,71 @@
+{
+  "username": "Duy-12",
+  "name": "Pham Minh Duy",
+  "avatar": "profile/avatar.jpg.jpg",
+  "role": "Add your role here",
+  "location": "Binh Tan, Vietnam",
+  "about": [
+    {
+      "message": "Building something new",
+      "date": "today"
+    },
+    {
+      "message": "Learning something new",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped a project",
+      "date": "last month"
+    },
+    {
+      "message": "Started building",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "JavaScript", "icon": "siJavascript" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "Node.js", "icon": "siNodedotjs" },
+    { "name": "React", "icon": "siReact" },
+    { "name": "HTML5", "icon": "siHtml5" },
+    { "name": "CSS3", "icon": "siCss" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "GitHub", "icon": "siGithub" }
+  ],
+  "projects": [
+    {
+      "name": "Project 01",
+      "url": "https://github.com/Duy-12",
+      "description": "Add a one-sentence project description in profile/config.json.",
+      "language": "JavaScript",
+      "tags": ["web", "project"]
+    },
+    {
+      "name": "Project 02",
+      "url": "https://github.com/Duy-12",
+      "description": "Add a one-sentence project description in profile/config.json.",
+      "language": "TypeScript",
+      "tags": ["tool", "project"]
+    },
+    {
+      "name": "Project 03",
+      "url": "https://github.com/Duy-12",
+      "description": "Add a one-sentence project description in profile/config.json.",
+      "language": "HTML",
+      "tags": ["site", "project"]
+    },
+    {
+      "name": "Project 04",
+      "url": "https://github.com/Duy-12",
+      "description": "Add a one-sentence project description in profile/config.json.",
+      "language": "CSS",
+      "tags": ["design", "project"]
+    }
+  ],
+  "links": [
+    { "name": "Instagram", "url": "https://instagram.com/", "icon": "siInstagram" },
+    { "name": "GitHub", "url": "https://github.com/Duy-12", "icon": "siGithub" },
+    { "name": "LinkedIn", "url": "https://linkedin.com/", "icon": "siLinkedin" },
+    { "name": "Email", "url": "mailto:you@example.com", "icon": null }
+  ]
+}
