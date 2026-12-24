@@ -144,14 +144,18 @@ text{font-family:JetBrains,monospace}
 .tile,.pixel,.bar{opacity:1;animation:build 12s ease-in-out infinite}
 .face-pixel{opacity:1;animation:face-in 12s ease-in-out infinite both}
 .flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip 12s ease-in-out infinite}
+.stat-block{opacity:1;animation:stat-drop 12s cubic-bezier(.2,.8,.2,1) infinite both}
+.stat-number{opacity:1;animation:stat-number 12s ease-out infinite both}
 .sweep{opacity:0;animation:sweep 12s ease-in-out infinite}
 .streak-day{animation:streak 12s ease-in-out infinite}
 @keyframes build{0%,2%{opacity:0}27%,88%{opacity:1}96%,100%{opacity:0}}
 @keyframes face-in{0%,2%{opacity:0}27%,88%{opacity:1}96%,100%{opacity:0}}
 @keyframes flip{0%,3%{opacity:0;transform:rotateY(90deg)}14%{opacity:1;transform:rotateY(0)}88%{opacity:1;transform:rotateY(0)}96%,100%{opacity:0;transform:rotateY(90deg)}}
+@keyframes stat-drop{0%,2%{opacity:0;transform:translateY(-28px)}4%{opacity:1;transform:translateY(0)}88%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(10px)}}
+@keyframes stat-number{0%,2%{opacity:0;transform:translateY(-6px)}4%{opacity:1;transform:translateY(0)}88%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(8px)}}
 @keyframes sweep{0%,42%{transform:translateX(0);opacity:0}43%{transform:translateX(0);opacity:.45}57%{transform:translateX(660px);opacity:.45}61%,100%{transform:translateX(660px);opacity:0}}
 @keyframes streak{0%,40%{opacity:0}70%,82%{opacity:1}92%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.tile,.pixel,.face-pixel,.bar,.flip,.streak-day{animation:none!important;opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.tile,.pixel,.face-pixel,.bar,.flip,.stat-block,.stat-number,.streak-day{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="${c.card}" stroke="${c.border}" stroke-width="2"/>
 ${sample}
@@ -171,6 +175,9 @@ function iconMarkup(iconName, x, y, size, color, label = "") {
   const icon = iconName ? simpleIcons[iconName] : null;
   if (!icon?.path) {
     const normalizedLabel = label.toLowerCase();
+    if (normalizedLabel === "java") {
+      return `<g transform="translate(${x} ${y})" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5c-1.7 1.2 2.1 2 .4 3.5S11.2 8.2 9.8 9m5.1-6.5c-1.7 1.2 2.1 2 .4 3.5s1.8 2.2.4 3.5"/><path d="M4 11h15l-1.2 8.5H5.2L4 11zm15 1h1a2 2 0 0 1 0 4h-1.6M4.5 22h15"/></g>`;
+    }
     if (normalizedLabel.includes("email")) {
       return `<g transform="translate(${x} ${y})" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="${size - 4}" height="${size - 10}" rx="3"/><path d="m3 7 12 9L27 7"/></g>`;
     }
@@ -250,7 +257,8 @@ await writeCard("stack", 1280, 340, (ctx) => {
     const x = 40 + col * 150;
     const y = 76 + row * 116;
     parts.push(`<rect class="flip" style="animation-delay:${index * 105}ms" x="${x}" y="${y}" width="136" height="96" rx="12" fill="${ctx.colors.empty}" stroke="${ctx.colors.border}"/>`);
-    parts.push(iconMarkup(tool.icon, x + 54, y + 14, 28, ctx.colors.levels[(index % 4) + 1], tool.name));
+    const iconColor = tool.name.toLowerCase() === "java" ? ctx.colors.levels[3] : ctx.colors.levels[(index % 4) + 1];
+    parts.push(iconMarkup(tool.icon, x + 54, y + 14, 28, iconColor, tool.name));
     parts.push(ctx.tx(tool.name, x + 68, y + 72, { size: 13, anchor: "middle" }));
     for (let j = 0; j < 5; j++) parts.push(tile(ctx, x + 32 + j * 16, y + 82, 7, ctx.colors.levels[(j + index) % 5], index * 100 + j * 14, "pixel", 2));
   });
@@ -269,13 +277,20 @@ await writeCard("stats", 630, 330, (ctx) => {
   const max = Math.max(1, ...fields.map(([, value]) => Number(value) || 0));
   const baseY = 266;
   const barWidth = 58;
+  const blockHeight = 14;
+  const blockPitch = 17;
   fields.forEach(([label, count], index) => {
     const x = 40 + index * 116;
     const value = Number(count) || 0;
     const blocks = value > 0 ? Math.max(1, Math.ceil(Math.log1p(value) / Math.log1p(max) * 8)) : 0;
-    parts.push(ctx.tx(formatNumber(count), x + barWidth / 2, baseY - blocks * 17 - 15, { size: 13, anchor: "middle" }));
+    const columnDelay = index * 300;
+    const numberDelay = columnDelay + blocks * 130;
+    parts.push(`<text class="stat-number" style="animation-delay:${numberDelay}ms" x="${x + barWidth / 2}" y="${baseY - blocks * blockPitch - 15}" fill="${ctx.colors.text}" font-size="13" font-weight="400" text-anchor="middle">${escapeXml(formatNumber(count))}</text>`);
     for (let level = 0; level < blocks; level++) {
-      parts.push(tile(ctx, x, baseY - (level + 1) * 17, barWidth, ctx.colors.levels[Math.min(4, Math.floor(level / 2) + 1)], index * 125 + level * 32, "tile", 3));
+      const y = baseY - (level + 1) * blockPitch;
+      const fill = ctx.colors.levels[Math.min(4, Math.floor(level / 2) + 1)];
+      const delay = columnDelay + (blocks - level - 1) * 130;
+      parts.push(`<rect class="stat-block" style="animation-delay:${delay}ms" x="${x}" y="${y}" width="${barWidth}" height="${blockHeight}" rx="3" fill="${fill}"/>`);
     }
     parts.push(ctx.tx(label, x + barWidth / 2, baseY + 24, { size: 8, fill: ctx.colors.secondary, anchor: "middle" }));
   });
