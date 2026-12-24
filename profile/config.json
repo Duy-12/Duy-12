@@ -2,7 +2,7 @@
   "username": "Duy-12",
   "name": "Pham Minh Duy",
   "avatar": "profile/avatar.jpg",
-  "role": "Add your role here",
+  "role": "Backend Developer",
   "location": "Binh Tan, Vietnam",
   "about": [
     {
@@ -18,11 +18,13 @@
       "date": "last month"
     },
     {
-      "message": "Started building",
+      "message": "Started university",
       "date": "2024"
     }
   ],
   "stack": [
+    { "name": "Java", "icon": "siJava" },
+    { "name": "Python", "icon": "siPython" },
     { "name": "JavaScript", "icon": "siJavascript" },
     { "name": "TypeScript", "icon": "siTypescript" },
     { "name": "Node.js", "icon": "siNodedotjs" },
@@ -34,38 +36,38 @@
   ],
   "projects": [
     {
-      "name": "Project 01",
-      "url": "https://github.com/Duy-12",
-      "description": "Add a one-sentence project description in profile/config.json.",
-      "language": "JavaScript",
-      "tags": ["web", "project"]
+      "name": "Class Management Project",
+      "url": "https://github.com/huyhuy1712/class-management",
+      "description": "Class Management System built with React and Spring Boot.",
+      "language": "Java",
+      "tags": ["web", "springboot"]
     },
     {
-      "name": "Project 02",
-      "url": "https://github.com/Duy-12",
-      "description": "Add a one-sentence project description in profile/config.json.",
-      "language": "TypeScript",
-      "tags": ["tool", "project"]
+      "name": "Trash Classification Project",
+      "url": "https://github.com/VanNguyenDucThinh/Python_Nhom22_HK3_2025-2026",
+      "description": "Trash Classification System using Python and Machine Learning.",
+      "language": "Python",
+      "tags": ["tool", "project", "machine learning", "python"]
     },
-    {
-      "name": "Project 03",
-      "url": "https://github.com/Duy-12",
-      "description": "Add a one-sentence project description in profile/config.json.",
-      "language": "HTML",
-      "tags": ["site", "project"]
-    },
-    {
-      "name": "Project 04",
-      "url": "https://github.com/Duy-12",
-      "description": "Add a one-sentence project description in profile/config.json.",
-      "language": "CSS",
-      "tags": ["design", "project"]
-    }
+    // {
+    //   "name": "Project 03",
+    //   "url": "https://github.com/Duy-12",
+    //   "description": "Add a one-sentence project description in profile/config.json.",
+    //   "language": "HTML",
+    //   "tags": ["site", "project"]
+    // },
+    // {
+    //   "name": "Project 04",
+    //   "url": "https://github.com/Duy-12",
+    //   "description": "Add a one-sentence project description in profile/config.json.",
+    //   "language": "CSS",
+    //   "tags": ["design", "project"]
+    // }
   ],
   "links": [
     { "name": "Instagram", "url": "https://instagram.com/", "icon": "siInstagram" },
     { "name": "GitHub", "url": "https://github.com/Duy-12", "icon": "siGithub" },
     { "name": "LinkedIn", "url": "https://linkedin.com/", "icon": "siLinkedin" },
-    { "name": "Email", "url": "mailto:you@example.com", "icon": null }
+    { "name": "Email", "url": "minhduy3926@gmail.com", "icon": null }
   ]
 }
